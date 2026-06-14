@@ -1,6 +1,6 @@
 import requests
 
-# key = "AIzaSyCFPQSYpJdcWcJFhQA-E0n_uSPxqotDQSE"
+
 key = os.getenv("GOOGLE_API_KEY")
 r = requests.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={key}")
 models = r.json().get("models", [])
