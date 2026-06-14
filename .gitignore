@@ -1,8 +1,32 @@
+# __pycache__/
+# .env
+# uploaded_docs/
+# *.pyc
+# *.db
+# *.sqlite3
+# .vscode/
+# .idea/
+
+# Virtual Environment
+venv/
+server/venv/
+
+# Python
 __pycache__/
-.env
-uploaded_docs/
 *.pyc
-*.db
-*.sqlite3
+*.pyo
+*.pyd
+
+# Environment Variables
+.env
+
+# Uploaded files
+uploaded_docs/
+
+# IDE
 .vscode/
 .idea/
+
+# OS
+.DS_Store
+Thumbs.db
