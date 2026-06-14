@@ -22,7 +22,9 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-
+@app.get("/")
+def root():
+    return {"message": "Medical Assistant API is running"}
 
 # middleware exception handlers
 app.middleware("http")(catch_exception_middleware)
