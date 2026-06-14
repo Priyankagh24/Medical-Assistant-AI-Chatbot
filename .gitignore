@@ -21,6 +21,8 @@ __pycache__/
 .env
 
 # Uploaded files
+
+__pycache__/
 uploaded_docs/
 
 # IDE
