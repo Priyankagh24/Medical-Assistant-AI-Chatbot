@@ -20,7 +20,7 @@ def setup_logger(name="MedicalAssistant"):
 
 logger=setup_logger()
 
-logger.info("RAG prcoess started")
-logger.debug("Bebugging")
-logger.error("Failed to load")
-logger.critical("Critical message")
+# logger.info("RAG prcoess started")
+# logger.debug("Bebugging")
+# logger.error("Failed to load")
+# logger.critical("Critical message")

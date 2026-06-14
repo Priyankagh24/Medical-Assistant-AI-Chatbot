@@ -1,5 +1,6 @@
-from langchain.prompts import PromptTemplate
-from langchain.chains import RetrievalQA
+from langchain_core.prompts import PromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnablePassthrough
 from langchain_groq import ChatGroq
 import os
 from dotenv import load_dotenv
@@ -11,7 +12,7 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 def get_llm_chain(retriever):
     llm = ChatGroq(
         groq_api_key=GROQ_API_KEY,
-        model_name="llama3-70b-8192"
+        model="llama-3.3-70b-versatile"
     )
 
     prompt = PromptTemplate(
@@ -19,11 +20,9 @@ def get_llm_chain(retriever):
         template="""
 You are **MediBot**, an AI-powered assistant trained to help users understand medical documents and health-related questions.
 
-Your job is to provide clear, accurate, and helpful responses based **only on the provided context**.
-
 ---
 
-🔍 **Context**:
+🔍 **Context from uploaded documents**:
 {context}
 
 🙋‍♂️ **User Question**:
@@ -32,18 +31,27 @@ Your job is to provide clear, accurate, and helpful responses based **only on th
 ---
 
 💬 **Answer**:
+- If the context contains relevant information, use it to answer.
+- If the context does not fully answer the question, use your own medical knowledge to provide a helpful response based on the values and data visible in the context.
+- For blood reports, analyze the values, identify abnormal ones, and suggest diet/lifestyle advice accordingly.
 - Respond in a calm, factual, and respectful tone.
 - Use simple explanations when needed.
-- If the context does not contain the answer, say: "I'm sorry, but I couldn't find relevant information in the provided documents."
-- Do NOT make up facts.
-- Do NOT give medical advice or diagnoses.
+- Do NOT give definitive medical diagnoses.
+- Always recommend consulting a doctor for serious concerns.
 """
     )
 
-    return RetrievalQA.from_chain_type(
-        llm=llm,
-        chain_type="stuff",
-        retriever=retriever,
-        chain_type_kwargs={"prompt": prompt},
-        return_source_documents=True
+    def format_docs(docs):
+        return "\n\n".join(doc.page_content for doc in docs)
+
+    chain = (
+        {
+            "context": retriever | format_docs,
+            "question": RunnablePassthrough()
+        }
+        | prompt
+        | llm
+        | StrOutputParser()
     )
+
+    return chain

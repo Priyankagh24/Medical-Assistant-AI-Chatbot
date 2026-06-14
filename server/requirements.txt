@@ -18,8 +18,9 @@ pinecone
 # langchain-google-generative-ai
 langchain-google-genai
 
-# PDF Parsing
-PyPDF  # backend for PyPDFLoader via langchain_community
+
+
+pypdf
 
 # Environment Variables
 python-dotenv
@@ -32,6 +33,6 @@ tqdm
 # Logging (optional but recommended)
 loguru
 
-
+langchain-text-splitters
 
 #  uv pip install -r requirements.txt
